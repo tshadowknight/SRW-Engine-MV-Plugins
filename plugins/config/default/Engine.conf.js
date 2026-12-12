@@ -38,6 +38,7 @@ var ENGINE_SETTINGS = {
 			"with photosensitive epilepsy. Player discretion is advised.",
 		]
 	},
+	DISABLE_SR_LOCK: false, //if true, SR Points are not locked after getting a game over on stage and continuing
 	ENABLE_PILOT_HOT_SWAP: true,
 	SHOW_TOP_THREE_ACES: true,
 	DISABLE_SHIFT_QUICK_MOVE: false,

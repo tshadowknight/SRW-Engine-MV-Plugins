@@ -510,7 +510,7 @@ BattleSceneManager.prototype.preloadTexture = async function(path, context){
 	const bitmap = await ImageManager.loadBitmapPromise("", path, true, null, null, true);
 	if(bitmap == -1){
 		if(!_this._isEnvPreview){
-			alert("Failed to load image from path '" + path + "' "+(context ? " For "+context : "" + "") + "\n\nYou may need to reload the game to get the battlescene to load again after fixing the missing asset.");
+			console.log("Failed to load image from path '" + path + "' "+(context ? " For "+context : "" + "") + "\n\nYou may need to reload the game to get the battlescene to load again after fixing the missing asset.");
 		}
 	} else {
 		let objURL = bitmap._image.src; //after loading an image through the manager with asBlob=true, the returned bitmap has an image with an Object URL src

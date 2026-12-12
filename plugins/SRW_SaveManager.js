@@ -293,6 +293,9 @@ SRWSaveManager.prototype.awardMapSRPoint = function(mapId){
 }
 
 SRWSaveManager.prototype.lockMapSRPoint = function(mapId){
+	if(ENGINE_SETTINGS.DISABLE_SR_LOCK){
+		return;
+	}
 	if(!$gameSystem.lockedSRPoints){
 		$gameSystem.lockedSRPoints = {};
 	}
@@ -304,6 +307,9 @@ SRWSaveManager.prototype.lockMapSRPoint = function(mapId){
 }
 
 SRWSaveManager.prototype.isMapSRPointLocked = function(mapId){
+	if(ENGINE_SETTINGS.DISABLE_SR_LOCK){
+		return false;
+	}
 	if(!$gameSystem.lockedSRPoints){
 		$gameSystem.lockedSRPoints = {};
 	}
