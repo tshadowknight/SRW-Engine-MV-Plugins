@@ -38,6 +38,15 @@ var ENGINE_SETTINGS = {
 			"with photosensitive epilepsy. Player discretion is advised.",
 		]
 	},
+
+	//alternative crit formula, available vars:
+	//attackerSkill
+	//defenderSkill
+	//critModifier = all +crit effects from weapons and abilities
+
+	//NOTE: does not factor in SRW_CONSTANTS.CRIT_OFFSET by default
+	//CUSTOM_CRIT_FORMULA: "4 + (((attackerSkill * ( 1 + critModifier / 200)) - defenderSkill) / 2)",
+	
 	DISABLE_SR_LOCK: false, //if true, SR Points are not locked after getting a game over on stage and continuing
 	ENABLE_PILOT_HOT_SWAP: true,
 	SHOW_TOP_THREE_ACES: true,

@@ -137,7 +137,7 @@ BattleCalc.prototype.performCritCalculation = function(attackerInfo, defenderInf
 			attackerSkill-=skillDown;
 		}
 		
-		var baseCrit = (attackerSkill) * attackerTerrainMod + (weaponInfo.critMod);
+		
 		
 		var defenderPilotStats = $statCalc.getCalculatedPilotStats(defenderInfo.actor);
 		var defenderMechStats = $statCalc.getCalculatedMechStats(defenderInfo.actor);
@@ -149,12 +149,19 @@ BattleCalc.prototype.performCritCalculation = function(attackerInfo, defenderInf
 		if(skillDown){
 			defenderSkill-=skillDown;
 		}
-		
-		var baseCritEvade = (defenderSkill) * defenderTerrainMod + (SRW_CONSTANTS.CRIT_OFFSET || 0);
-		
-		var finalCrit = (baseCrit - baseCritEvade);
-		
-		finalCrit = $statCalc.applyStatModsToValue(attackerInfo.actor, finalCrit, ["crit"]);
+
+		let critModifier = weaponInfo.critMod + $statCalc.applyStatModsToValue(attackerInfo.actor, 0, ["crit"]);
+
+		let finalCrit;
+		if(ENGINE_SETTINGS.CUSTOM_CRIT_FORMULA){
+			//4 + (((attackerSkill * ( 1 + critModifier / 200)) - defenderSkill) / 2)
+			finalCrit = eval(ENGINE_SETTINGS.CUSTOM_CRIT_FORMULA);		 	
+		} else {
+			var baseCrit = (attackerSkill) * attackerTerrainMod + (weaponInfo.critMod);		
+			var baseCritEvade = (defenderSkill) * defenderTerrainMod + (SRW_CONSTANTS.CRIT_OFFSET || 0);			
+			finalCrit = (baseCrit - baseCritEvade);			
+			finalCrit = $statCalc.applyStatModsToValue(attackerInfo.actor, finalCrit, ["crit"]);
+		}		
 
 		finalCrit = finalCrit/100;
 		if(finalCrit < 0){
